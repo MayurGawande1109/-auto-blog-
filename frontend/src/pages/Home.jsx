@@ -9,7 +9,7 @@ export default function Home() {
 
   const fetchPosts = async () => {
     try {
-      const res = await fetch('http://localhost:5000/api/posts');
+      const res = await fetch('https://autoblog-backend-3uek.onrender.com/api/posts');
       if (res.ok) {
         const data = await res.json();
         setPosts(data.posts);
@@ -28,7 +28,7 @@ export default function Home() {
   const triggerGeneration = async () => {
     setGenerating(true);
     try {
-      await fetch('http://localhost:5000/api/trigger-generation', { method: 'POST' });
+      await fetch('https://autoblog-backend-3uek.onrender.com/api/trigger-generation', { method: 'POST' });
       await fetchPosts();
     } catch (error) {
       console.error("Failed to trigger generation", error);

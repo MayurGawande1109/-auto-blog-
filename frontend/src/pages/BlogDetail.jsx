@@ -10,7 +10,7 @@ export default function BlogDetail() {
   useEffect(() => {
     const fetchPost = async () => {
       try {
-        const res = await fetch(`http://localhost:5000/api/posts/${id}`);
+        const res = await fetch(`https://autoblog-backend-3uek.onrender.com/api/posts/${id}`);
         if (res.ok) {
           const data = await res.json();
           setPost(data.post);

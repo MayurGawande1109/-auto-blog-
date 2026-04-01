@@ -23,13 +23,10 @@ Render is a great platform for hosting Node.js services. Since your backend uses
    * **Environment:** `Node`
    * **Build Command:** `npm install`
    * **Start Command:** `node server.js`
-4. **Persistent Disk (Important for SQLite):**
-   * Go to "Advanced" settings.
-   * Click **Add Disk**.
-   * Mount Path: `/opt/render/project/src/backend/database`
-   * Size: 1 GB
-   * This ensures your `blog.db` file is not wiped out when Render restarts the server.
-5. Click **Create Web Service**. 
+4. **Skip Advanced Settings for Free Tier:**
+   * Render's **Free Tier** does not support persistent disks. This means your SQLite database will reset (and start generating fresh new articles) whenever the server goes to sleep from inactivity. This is perfectly fine for a free automatic blogging demonstration! 
+   * *(If you ever want the data to save permanently, you would either upgrade your Render plan to add a disk, or switch the database connection in `db.js` to a free cloud database like MongoDB Atlas or Supabase PostgreSQL.)*
+5. Click **Create Web Service**.  
 6. Wait for the build to finish. Copy the assigned URL (e.g., `https://autoblog-backend.onrender.com`).
 
 ---
