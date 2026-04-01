@@ -49,8 +49,19 @@ Vercel is incredibly fast and optimized for React/Vite applications.
    * **Root Directory:** Edit this and select the `frontend` folder.
    * **Build Command:** `npm run build`
    * **Output Directory:** `dist`
-4. Click **Deploy**.
-5. Vercel will build your React application and provide you with a live URL (e.g., `https://autoblog.vercel.app`).
+4. **Important for React Router:** Because Vite builds a Single Page Application, navigating directly to a route (like `/post/1`) or refreshing the page will result in a 404 NOT_FOUND error on Vercel. To fix this, create a `vercel.json` file inside your `frontend` folder with this exact configuration before deploying:
+   ```json
+   {
+       "rewrites": [
+           {
+               "source": "/(.*)",
+               "destination": "/index.html"
+           }
+       ]
+   }
+   ```
+5. Click **Deploy**.
+6. Vercel will build your React application and provide you with a live URL (e.g., `https://autoblog.vercel.app`).
 
 ---
 
